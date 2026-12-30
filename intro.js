@@ -156,11 +156,6 @@
     type(heading,el.matches('.even .copy + .copy') ? green : purple,720);
     el.querySelectorAll('p').forEach((paragraph,i) => lift(paragraph,140+110*i));
   });
-  // Work on individual parts of the tall demos, including when stacked on a phone.
-  watch('#leadDemo .card, #triesDemo .segment, #venueDemo .segment',
-    (el,{draw}) => draw(el,green,780),90);
-  watch('#leadDemo .fields, #triesDemo .lanes, #map',
-    (el,{draw}) => draw(el,orange,840),140);
   watch('footer .links',(el,{place}) => place([...el.querySelectorAll('a')]));
 
   // Set up the first frame before paint. Deep links should use the settled scroll position.
