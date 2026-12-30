@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Kaden Range builds AI agents and the tools to see where they fall short. Try a few small demos based on real problems.">
+  <meta name="theme-color" content="#2b2737">
+  <title>Kaden Range, AI Integration Engineer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 0 30 30'%3E%3Cpath fill='%237048cf' stroke='white' stroke-width='2.4' stroke-linejoin='round' d='M2 2 23.5 18.3 13.2 19.2 7.4 28Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <img class="wall" src="wall.jpg" alt="" fetchpriority="high">
+  <main>
+    <section id="about" aria-labelledby="about-title">
+      <div class="panel profile">
+        <div class="byline">
+          <h1 id="about-title">I’m Kaden Range. I&nbsp;build AI agents and the tools to see where they fall short.</h1>
+          <p>I’m an AI Integration Engineer and a recent computer science graduate from Auburn University.</p>
+          <p class="links">
+              <a href="https://github.com/KadenRange">GitHub</a>
+              <a href="https://www.linkedin.com/in/kadenrange/">LinkedIn</a>
+            </p>
+        </div>
+        <div class="copy origin">
+          <p>I’ve always liked the idea of setting something in motion, going off to work on something else, and coming back to find it done. That’s what got me into automation, and it’s a large part of what draws me to AI.</p>
+          <p>These days, I spend most of my time building agents, integrating them with enterprise software, and figuring out how to make them reliable enough to hand work off to.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="intro">
+        <h2 id="projects-title">Projects</h2>
+        <p>The demos are simulated and use made-up data.</p>
+      </div>
+
+      <article class="panel" aria-labelledby="crm-title">
+        <h3 id="crm-title">CRM agent</h3>
+        <p class="lead">I built an agent that lets people update their CRM by chatting with it.</p>
+        <div class="row">
+          <div class="copy">
+            <h4>Business card in, lead out</h4>
+            <p>In a demo, we sent it a picture of a business card and it pulled the lead's information right off it. People loved it.</p>
+            <p>It checks for required fields and asks about what's missing. Then it asks you to confirm before it saves.</p>
+          </div>
+          <div class="sketch" id="leadDemo">
+            <div class="sketchhead"><strong>New lead</strong></div>
+            <div class="card" aria-label="Business card for Jo Rivera, Operations Lead at Northfork Cycles">
+              <strong>Jo Rivera</strong>
+              <span>Operations Lead</span>
+              <span>Northfork Cycles</span>
+              <span>jo@northfork.example</span>
+            </div>
+            <dl class="fields">
+              <div><dt>Name</dt><dd data-from="Jo Rivera"></dd></div>
+              <div><dt>Title</dt><dd data-from="Operations Lead"></dd></div>
+              <div><dt>Company</dt><dd data-from="Northfork Cycles"></dd></div>
+              <div><dt>Email</dt><dd data-from="jo@northfork.example"></dd></div>
+              <div><dt>Lead source</dt><dd id="source"></dd></div>
+            </dl>
+            <p class="verdict" id="leadVerdict" aria-live="polite"></p>
+            <div class="choices">
+              <button type="button" class="action" id="leadAction">Send the card</button>
+              <form id="replyForm" hidden>
+                <input id="reply" type="text" aria-label="Your reply" placeholder="Type how you met" autocomplete="off" required>
+                <button class="action">Reply</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="copy">
+            <h4>Ask it ten times</h4>
+            <p>An agent can get something right once and wrong the next time. So I built a tool where simulated users talk to the agent and a separate model judges the results.</p>
+            <p>Sometimes the agent isn't the problem. The rule it was given is.</p>
+          </div>
+          <div class="sketch" id="triesDemo">
+            <div class="sketchhead"><strong>Bike shop returns</strong></div>
+            <p class="prompt">“I bought this helmet six weeks ago. Can I return it?”</p>
+            <div class="segment" role="group" aria-label="Rule the agent was given">
+              <button type="button" data-rule="vague" aria-pressed="true">Vague rule</button>
+              <button type="button" data-rule="clear" aria-pressed="false">Clear rule</button>
+            </div>
+            <p class="rule" id="ruleText"></p>
+            <div class="lanes">
+              <div><span>Said no</span><i id="laneNo"></i></div>
+              <div><span>Said yes</span><i id="laneYes"></i></div>
+              <div><span>Asked a manager</span><i id="laneAsk"></i></div>
+            </div>
+            <button type="button" class="action" id="runTries">Ask ten times</button>
+            <p class="verdict" id="triesVerdict" aria-live="polite">Run it with each rule and compare.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel" aria-labelledby="venue-title">
+        <div class="row">
+          <div class="copy">
+            <h3 id="venue-title">Venue finder</h3>
+            <p>A team asked me for an agent to find who was near each party venue. My first instinct was that a SQL query could handle it, so that's what did the work.</p>
+            <p>I didn't think the conversation would be that useful until I realized how many postal codes overlap between countries.</p>
+          </div>
+          <div class="sketch" id="venueDemo">
+            <div class="sketchhead"><strong>Find people near 10115</strong></div>
+            <p class="ask">That postal code is in two places. Which one did you mean?</p>
+            <div class="segment" role="group" aria-label="Which 10115">
+              <button type="button" data-city="ny" aria-pressed="false">New York</button>
+              <button type="button" data-city="berlin" aria-pressed="false">Berlin</button>
+            </div>
+            <svg viewBox="0 0 400 200" id="map" role="img" aria-label="Made-up map of people around the venue">
+              <circle id="radius" cx="200" cy="100" r="60"/>
+              <g id="people"></g>
+              <path d="M200 90v20M190 100h20" class="cross"/>
+              <g id="handle" aria-hidden="true"><circle r="30"/><circle r="8"/></g>
+            </svg>
+            <div class="sliderLabel"><label for="miles">Distance</label><output id="distance" for="miles">25 miles</output></div>
+            <input id="miles" type="range" min="5" max="40" value="25">
+            <p class="verdict" id="venueVerdict" aria-live="polite"></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel" aria-labelledby="school-title">
+        <h3 id="school-title">School projects</h3>
+        <div class="row even">
+          <div class="copy">
+            <h4>LDCFL</h4>
+            <p>For a graduate course at Auburn, I used spherical k-means to group clients whose models struggled with the same classes. I compared training time and accuracy across several federated learning methods.</p>
+            <p class="links"><a href="https://github.com/KadenRange/LDCFL">LDCFL on GitHub</a></p>
+          </div>
+          <div class="copy">
+            <h4>PuzzleBot</h4>
+            <p>Our team turned blunders from a player's own chess games into puzzles. I built the PyTorch training pipeline, compared CNN and ResNet models, and used Stockfish to find the blunders.</p>
+            <p class="links"><a href="https://github.com/KadenRange/PuzzleBot">PuzzleBot on GitHub</a></p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p class="logo">
+      <svg viewBox="0 0 26 30" aria-hidden="true"><path fill="#7048cf" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" d="M2 2 23.5 18.3 13.2 19.2 7.4 28Z"/></svg>
+      Kaden Range
+    </p>
+    <p class="links">
+      <a href="https://github.com/KadenRange">GitHub</a>
+      <a href="https://www.linkedin.com/in/kadenrange/">LinkedIn</a>
+    </p>
+  </footer>
+  <script src="intro.js"></script>
+  <script src="demos.js"></script>
+</body>
+</html>
